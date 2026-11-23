@@ -40,6 +40,9 @@ ai = [
 [project.scripts]
 incubrix-runner = "src.cli.runner:main"
 
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
