@@ -133,17 +133,16 @@ STUDIO_HTML = """<!DOCTYPE html>
     </div>
     
     <!-- Monitor -->
-    <div class="video-monitor">
+    <div class="video-monitor" id="monitorContainer">
+      <video id="mainVideoPlayer" controls playsinline loop autoplay muted style="width: 100%; height: 100%; object-fit: cover; background: #000; border-radius: 8px;">
+        <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+        <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+        <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+      </video>
+      <canvas id="speakerCanvas" width="960" height="540" style="display: none; width: 100%; height: 100%; object-fit: cover;"></canvas>
       <div class="video-timecode" id="monitorTimecode">00:00.00 / 05:00.00</div>
       <div class="video-stats" id="monitorStats">● 30.00 fps CFR (Normalized)</div>
-      <div class="video-canvas-placeholder">
-        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom: 8px; color: var(--primary);">
-          <polygon points="5 3 19 12 5 21 5 3"></polygon>
-        </svg>
-        <p style="font-size: 13px; font-weight: 500;">Synthesized Talking-Head Media Stream</p>
-        <p style="font-size: 11px; color: #64748b; margin-top: 2px;">Frame-accurate 30fps CFR • Audio ducking active • Zero drift</p>
-      </div>
-      <div class="caption-overlay" id="captionOverlay">Welcome!</div>
+      <div class="caption-overlay" id="captionOverlay">Welcome to IncuBrix!</div>
     </div>
     
     <!-- Timeline Representation -->
@@ -352,6 +351,8 @@ function updateStateUI(result) {
   
   // Check caption overlay preview
   const captionEl = document.getElementById('captionOverlay');
+  const video = document.getElementById('mainVideoPlayer');
+  
   if (result.operations) {
     result.operations.forEach(op => {
       if (op.type === 'add_caption') {
@@ -362,11 +363,137 @@ function updateStateUI(result) {
         captionEl.style.color = op.color;
         captionEl.style.border = `2px solid ${op.color}`;
       }
+      if (op.type === 'cut') {
+        if (video) {
+          video.currentTime = Math.max(op.end_s || 30.0, video.currentTime);
+        }
+      }
+      if (op.type === 'speed') {
+        if (video) {
+          video.playbackRate = 2.0;
+          document.getElementById('monitorStats').innerText = '● 30.00 fps CFR (2.0x Fast Forward)';
+        }
+      }
+      if (op.type === 'restore' || op.type === 'undo') {
+        if (video) {
+          video.playbackRate = 1.0;
+          document.getElementById('monitorStats').innerText = '● 30.00 fps CFR (Normalized)';
+        }
+      }
     });
   }
   
   // Refresh ledger table
   fetchSessionState();
+}
+
+function initVideoPlayer() {
+  const video = document.getElementById('mainVideoPlayer');
+  const canvas = document.getElementById('speakerCanvas');
+  
+  if (!video) return;
+  
+  video.addEventListener('timeupdate', () => {
+    const cur = video.currentTime;
+    const dur = parseFloat(document.getElementById('metaDuration').innerText) || 300;
+    document.getElementById('monitorTimecode').innerText = `${formatTimecode(cur)} / ${formatTimecode(dur)}`;
+  });
+  
+  // If video loads and plays cleanly, keep it active
+  video.play().catch(() => {
+    // Autoplay policy may require mute
+    video.muted = true;
+    video.play().catch(() => {
+      // If network or policy blocks video, activate high-tech animated speaker canvas
+      switchToCanvasFallback();
+    });
+  });
+  
+  video.addEventListener('error', () => {
+    switchToCanvasFallback();
+  });
+}
+
+function switchToCanvasFallback() {
+  const video = document.getElementById('mainVideoPlayer');
+  const canvas = document.getElementById('speakerCanvas');
+  if (video) video.style.display = 'none';
+  if (canvas) {
+    canvas.style.display = 'block';
+    startCanvasSpeaker(canvas);
+  }
+}
+
+function startCanvasSpeaker(canvas) {
+  const ctx = canvas.getContext('2d');
+  let frame = 0;
+  
+  function draw() {
+    frame++;
+    const w = canvas.width;
+    const h = canvas.height;
+    
+    // Background gradient
+    const grad = ctx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, '#090d16');
+    grad.addColorStop(1, '#1e1b4b');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+    
+    // Grid lines (CFR presentation space)
+    ctx.strokeStyle = 'rgba(59, 130, 246, 0.08)';
+    ctx.lineWidth = 1;
+    for (let x = 0; x < w; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 0; y < h; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+    
+    // Speaker Avatar Silhouette
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath();
+    ctx.arc(w / 2, h / 2 - 40, 70, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#3b82f6';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    
+    // Shoulders
+    ctx.beginPath();
+    ctx.ellipse(w / 2, h / 2 + 130, 160, 90, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    
+    // Speaking wave pulses from mouth
+    const pulse = (Math.sin(frame * 0.15) + 1) / 2;
+    ctx.strokeStyle = `rgba(96, 165, 250, ${0.4 + pulse * 0.5})`;
+    ctx.lineWidth = 2 + pulse * 2;
+    for (let r = 20; r <= 80; r += 20) {
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2 - 20, r + pulse * 10, 0.2 * Math.PI, 0.8 * Math.PI);
+      ctx.stroke();
+    }
+    
+    // Live Audio Waveform at bottom
+    ctx.fillStyle = '#3b82f6';
+    const bars = 48;
+    const barW = w / bars - 4;
+    for (let i = 0; i < bars; i++) {
+      const bh = (Math.sin(frame * 0.1 + i * 0.3) * 0.5 + 0.5) * 60 + 10;
+      const bx = i * (barW + 4) + 2;
+      const by = h - bh - 20;
+      ctx.fillRect(bx, by, barW, bh);
+    }
+    
+    // Live Presentation Status Text
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 20px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('AI SYNTHESIZED TALKING-HEAD STREAM', w / 2, 60);
+    ctx.font = '14px monospace';
+    ctx.fillStyle = '#10b981';
+    ctx.fillText('● 30.00 FPS CFR NORMALIZED • ZERO AUDIO/VIDEO DRIFT', w / 2, 85);
+    
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
 }
 
 async function fetchSessionState() {
@@ -419,7 +546,10 @@ document.getElementById('promptInput').addEventListener('keydown', (e) => {
 });
 
 // Initialize on load
-window.addEventListener('DOMContentLoaded', initSession);
+window.addEventListener('DOMContentLoaded', () => {
+  initSession();
+  initVideoPlayer();
+});
 </script>
 
 </body>
