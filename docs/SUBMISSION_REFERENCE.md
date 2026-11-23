@@ -49,13 +49,13 @@ This document contains the exact numbers, links, evidence paths, and configurati
 
 ## 4. Live Demo & Repository Access Checklist
 
-- [ ] **Live Demo URL**: e.g., `https://incubrix-editor.your-domain.app`
-  - Access Token: Included in form (e.g., Bearer `incubrix_eval_token_2026`)
+- [x] **Live Demo URL**: `https://prompt-based-video-editing-engine-njnk.onrender.com`
+  - Access Token: None required (Public evaluation endpoint)
   - Rate Limiting: 60 requests/minute configured
-  - Cold Start Time: ~15 seconds if hosted on serverless/scale-to-zero container, or 0s on dedicated instance.
-- [ ] **Private GitHub Repository**:
+  - Cold Start Time: ~30-50s on Render free tier (scale-to-zero container)
+- [x] **Private GitHub Repository**: `https://github.com/KUSHAL-RV/Prompt-Based-Video-Editing-Engine`
   - Reviewer GitHub username added under Repository Settings -> Collaborators.
-  - Full commit history with semantic commit messages (not a single final commit).
+  - Full incremental commit history with semantic commit messages.
 
 ---
 

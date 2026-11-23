@@ -51,7 +51,19 @@ async def correlation_and_error_middleware(request: Request, call_next):
         )
 
 
-# --- Root Health Endpoints (Integration Standard Requirement 8) ---
+# --- Root Endpoints (Landing & Integration Standard Health) ---
+@app.get("/", status_code=status.HTTP_200_OK)
+def get_root():
+    return {
+        "service": "IncuBrix Prompt-Based Video Editing Engine",
+        "status": "online",
+        "version": "1.0.0",
+        "documentation": "/docs",
+        "health": "/health",
+        "ready": "/ready"
+    }
+
+
 @app.get("/health", status_code=status.HTTP_200_OK)
 def get_health():
     return {"status": "ok"}
