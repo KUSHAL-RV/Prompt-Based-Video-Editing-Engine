@@ -104,6 +104,14 @@ STUDIO_HTML = """<!DOCTYPE html>
     .meta-item strong { font-size: 14px; color: var(--text); font-family: monospace; }
     
     .hash-badge { font-family: monospace; font-size: 11px; color: var(--primary); background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.25); padding: 4px 8px; border-radius: 4px; word-break: break-all; }
+    
+    /* Pro NLE Transport Controls */
+    .video-transport-bar { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.9) 30%); padding: 12px 14px; display: flex; align-items: center; gap: 10px; z-index: 10; }
+    .transport-btn { background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.25); color: white; width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; transition: all 0.2s; }
+    .transport-btn:hover { background: var(--primary); border-color: var(--primary); }
+    .transport-time { font-family: monospace; font-size: 12px; color: #f8fafc; min-width: 120px; }
+    .transport-scrubber { flex: 1; height: 6px; border-radius: 3px; accent-color: var(--primary); background: rgba(255, 255, 255, 0.25); cursor: pointer; }
+    .transport-badge { font-size: 11px; padding: 2px 8px; border-radius: 4px; background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); font-family: monospace; white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -129,19 +137,38 @@ STUDIO_HTML = """<!DOCTYPE html>
   <div class="panel">
     <div class="panel-header">
       <div class="panel-title">🎬 Presentation Monitor & Timeline</div>
-      <div id="sessionPill" style="font-size: 12px; color: var(--text-muted); font-family: monospace;">Session: Initializing...</div>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <select id="videoSourceSelect" onchange="switchVideoSource(this.value)" style="background: #0f172a; border: 1px solid var(--border); color: var(--text); font-size: 11px; padding: 4px 8px; border-radius: 6px; outline: none; cursor: pointer;">
+          <option value="https://vjs.zencdn.net/v/oceans.mp4" selected>🌊 Cinematic Ocean & Nature Film</option>
+          <option value="https://cdn.jsdelivr.net/gh/intel-iot-devkit/sample-videos/head-pose-face-detection-female.mp4">👤 Real Talking Head Interview</option>
+          <option value="https://media.w3.org/2010/05/sintel/trailer.mp4">🎬 W3C High-Definition Film</option>
+          <option value="https://archive.org/download/ElephantsDream/ed_1024_512kb.mp4">🐘 Elephant's Dream Full Feature</option>
+          <option value="/sample-video.mp4">⚡ CFR Benchmark Stream (5m 00s)</option>
+        </select>
+        <div id="sessionPill" style="font-size: 12px; color: var(--text-muted); font-family: monospace;">Session: Initializing...</div>
+      </div>
     </div>
     
     <!-- Monitor -->
     <div class="video-monitor" id="monitorContainer">
-      <video id="mainVideoPlayer" controls playsinline loop autoplay muted style="width: 100%; height: 100%; object-fit: cover; background: #000; border-radius: 8px;">
+      <video id="mainVideoPlayer" playsinline loop autoplay muted style="width: 100%; height: 100%; object-fit: cover; background: #000; border-radius: 8px;">
+        <source src="https://vjs.zencdn.net/v/oceans.mp4" type="video/mp4">
+        <source src="https://cdn.jsdelivr.net/gh/intel-iot-devkit/sample-videos/head-pose-face-detection-female.mp4" type="video/mp4">
         <source src="/sample-video.mp4" type="video/mp4">
-        <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
       </video>
       <canvas id="speakerCanvas" width="960" height="540" style="display: none; width: 100%; height: 100%; object-fit: cover;"></canvas>
       <div class="video-timecode" id="monitorTimecode">00:00.00 / 05:00.00</div>
       <div class="video-stats" id="monitorStats">● 30.00 fps CFR (Normalized)</div>
       <div class="caption-overlay" id="captionOverlay">Welcome to IncuBrix!</div>
+      
+      <!-- Pro NLE Transport Bar -->
+      <div class="video-transport-bar">
+        <button class="transport-btn" id="btnPlayPause" onclick="togglePlayPause()" title="Play/Pause">⏸</button>
+        <span class="transport-time" id="transportTimecode">00:00.00 / 05:00.00</span>
+        <input type="range" class="transport-scrubber" id="customScrubBar" min="0" max="100" value="0" step="0.1" oninput="onCustomScrub(this.value)">
+        <button class="transport-btn" id="btnMute" onclick="toggleMute()" title="Mute/Unmute">🔇</button>
+        <span class="transport-badge" id="cutSkipBadge">✂️ 0s Cut</span>
+      </div>
     </div>
     
     <!-- Timeline Representation -->
@@ -386,30 +413,136 @@ function updateStateUI(result) {
   fetchSessionState();
 }
 
+let activeSegments = [{ source_start: 0.0, source_end: 300.0, speed: 1.0 }];
+
 function initVideoPlayer() {
   const video = document.getElementById('mainVideoPlayer');
-  const canvas = document.getElementById('speakerCanvas');
-  
   if (!video) return;
   
-  video.addEventListener('timeupdate', () => {
-    const cur = video.currentTime;
-    const dur = parseFloat(document.getElementById('metaDuration').innerText) || 300;
-    document.getElementById('monitorTimecode').innerText = `${formatTimecode(cur)} / ${formatTimecode(dur)}`;
+  video.addEventListener('timeupdate', onVideoTimeUpdate);
+  video.addEventListener('play', () => { document.getElementById('btnPlayPause').innerText = '⏸'; });
+  video.addEventListener('pause', () => { document.getElementById('btnPlayPause').innerText = '▶'; });
+  video.addEventListener('volumechange', () => {
+    document.getElementById('btnMute').innerText = video.muted || video.volume === 0 ? '🔇' : '🔊';
   });
   
-  // If video loads and plays cleanly, keep it active
   video.play().catch(() => {
-    // Autoplay policy may require mute
     video.muted = true;
     video.play().catch(() => {
-      // If network or policy blocks video, activate high-tech animated speaker canvas
       switchToCanvasFallback();
     });
   });
   
   video.addEventListener('error', () => {
     switchToCanvasFallback();
+  });
+}
+
+function onVideoTimeUpdate() {
+  const video = document.getElementById('mainVideoPlayer');
+  if (!video || !activeSegments || activeSegments.length === 0) return;
+  
+  const mediaDur = video.duration || 60.0;
+  const originalSessionDur = 300.0;
+  const timeScale = mediaDur / originalSessionDur;
+  
+  const rawTime = video.currentTime;
+  const sessionTime = rawTime / timeScale;
+  
+  // Check if sessionTime is in an active segment
+  let inCutRegion = true;
+  for (let i = 0; i < activeSegments.length; i++) {
+    const s = activeSegments[i];
+    if (sessionTime >= s.source_start && sessionTime < s.source_end) {
+      inCutRegion = false;
+      break;
+    }
+  }
+  
+  // IF IN CUT REGION: Instantly jump to the next active segment!
+  if (inCutRegion) {
+    const nextSeg = activeSegments.find(s => s.source_start >= sessionTime);
+    if (nextSeg) {
+      video.currentTime = nextSeg.source_start * timeScale;
+      return;
+    } else {
+      video.currentTime = activeSegments[0].source_start * timeScale;
+      return;
+    }
+  }
+  
+  // Calculate presentation time (excluding all cut regions)
+  let presentationTime = 0.0;
+  for (let i = 0; i < activeSegments.length; i++) {
+    const s = activeSegments[i];
+    if (sessionTime >= s.source_end) {
+      presentationTime += (s.source_end - s.source_start) / s.speed;
+    } else if (sessionTime >= s.source_start) {
+      presentationTime += (sessionTime - s.source_start) / s.speed;
+      break;
+    }
+  }
+  
+  const totalPresentationDur = activeSegments.reduce((sum, s) => sum + (s.source_end - s.source_start) / s.speed, 0.0);
+  const timeStr = `${formatTimecode(presentationTime)} / ${formatTimecode(totalPresentationDur)}`;
+  document.getElementById('monitorTimecode').innerText = timeStr;
+  document.getElementById('transportTimecode').innerText = timeStr;
+  
+  if (totalPresentationDur > 0) {
+    const pct = (presentationTime / totalPresentationDur) * 100;
+    document.getElementById('customScrubBar').value = pct;
+  }
+}
+
+function onCustomScrub(val) {
+  const video = document.getElementById('mainVideoPlayer');
+  if (!video || !activeSegments || activeSegments.length === 0) return;
+  
+  const totalPresentationDur = activeSegments.reduce((sum, s) => sum + (s.source_end - s.source_start) / s.speed, 0.0);
+  const targetPresTime = (val / 100) * totalPresentationDur;
+  
+  let accumulated = 0.0;
+  let targetSourceTime = activeSegments[0].source_start;
+  for (let i = 0; i < activeSegments.length; i++) {
+    const s = activeSegments[i];
+    const segDur = (s.source_end - s.source_start) / s.speed;
+    if (accumulated + segDur >= targetPresTime) {
+      targetSourceTime = s.source_start + (targetPresTime - accumulated) * s.speed;
+      break;
+    }
+    accumulated += segDur;
+  }
+  
+  const mediaDur = video.duration || 60.0;
+  const timeScale = mediaDur / 300.0;
+  video.currentTime = targetSourceTime * timeScale;
+}
+
+function togglePlayPause() {
+  const video = document.getElementById('mainVideoPlayer');
+  if (!video) return;
+  if (video.paused) {
+    video.play();
+  } else {
+    video.pause();
+  }
+}
+
+function toggleMute() {
+  const video = document.getElementById('mainVideoPlayer');
+  if (!video) return;
+  video.muted = !video.muted;
+}
+
+function switchVideoSource(url) {
+  const video = document.getElementById('mainVideoPlayer');
+  if (!video) return;
+  video.pause();
+  video.src = url;
+  video.load();
+  video.play().catch(() => {
+    video.muted = true;
+    video.play();
   });
 }
 
@@ -503,6 +636,26 @@ async function fetchSessionState() {
       const data = await res.json();
       document.getElementById('hashDisplay').innerText = data.canonical_hash;
       document.getElementById('metaActiveOps').innerText = data.history.filter(h => h.active).length;
+      
+      if (data.segments && data.segments.length > 0) {
+        activeSegments = data.segments;
+        const totalPres = activeSegments.reduce((sum, s) => sum + (s.source_end - s.source_start) / s.speed, 0.0);
+        const cutAmount = Math.max(0, 300.0 - totalPres);
+        document.getElementById('cutSkipBadge').innerText = `✂️ ${cutAmount.toFixed(0)}s Cut`;
+        
+        // Immediately jump playhead forward if currently inside a cut region
+        const video = document.getElementById('mainVideoPlayer');
+        if (video) {
+          const mediaDur = video.duration || 60.0;
+          const timeScale = mediaDur / 300.0;
+          const sessionTime = video.currentTime / timeScale;
+          const inCut = !activeSegments.some(s => sessionTime >= s.source_start && sessionTime < s.source_end);
+          if (inCut) {
+            const next = activeSegments.find(s => s.source_start >= sessionTime) || activeSegments[0];
+            video.currentTime = next.source_start * timeScale;
+          }
+        }
+      }
       
       const tbody = document.getElementById('ledgerBody');
       if (data.history.length === 0) {
