@@ -1,9 +1,13 @@
 import json
 import logging
+import os
+import shutil
+import subprocess
 import uuid
+from pathlib import Path
 from typing import Optional
 from fastapi import FastAPI, Header, HTTPException, Request, Response, status
-from fastapi.responses import JSONResponse, HTMLResponse
+from fastapi.responses import JSONResponse, HTMLResponse, FileResponse
 from pydantic import BaseModel
 
 from src.api.schemas import ErrorEnvelope, ErrorDetails, InstructionResult
@@ -66,6 +70,40 @@ def get_root(request: Request):
             "ready": "/ready"
         })
     return HTMLResponse(content=STUDIO_HTML)
+
+
+def ensure_sample_video() -> Optional[str]:
+    path = Path("sample_300s.mp4")
+    if not path.exists():
+        exe = shutil.which("ffmpeg")
+        if not exe:
+            try:
+                import imageio_ffmpeg
+                exe = imageio_ffmpeg.get_ffmpeg_exe()
+            except Exception:
+                exe = None
+        if exe:
+            cmd = [
+                exe, "-y", "-f", "lavfi",
+                "-i", "testsrc=duration=300:size=640x360:rate=30",
+                "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
+                "-t", "300", "-c:v", "libx264", "-preset", "ultrafast",
+                "-crf", "32", "-pix_fmt", "yuv420p", "-c:a", "aac",
+                "-b:a", "32k", "-movflags", "+faststart", str(path)
+            ]
+            try:
+                subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+            except Exception as e:
+                logger.error(f"Failed to generate sample video: {e}")
+    return str(path) if path.exists() else None
+
+
+@app.get("/sample-video.mp4")
+def get_sample_video():
+    path = ensure_sample_video()
+    if path and os.path.exists(path):
+        return FileResponse(path, media_type="video/mp4")
+    raise HTTPException(status_code=404, detail="Sample video not available")
 
 
 @app.get("/health", status_code=status.HTTP_200_OK)

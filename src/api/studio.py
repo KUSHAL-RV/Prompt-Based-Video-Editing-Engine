@@ -135,9 +135,8 @@ STUDIO_HTML = """<!DOCTYPE html>
     <!-- Monitor -->
     <div class="video-monitor" id="monitorContainer">
       <video id="mainVideoPlayer" controls playsinline loop autoplay muted style="width: 100%; height: 100%; object-fit: cover; background: #000; border-radius: 8px;">
-        <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+        <source src="/sample-video.mp4" type="video/mp4">
         <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
-        <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
       </video>
       <canvas id="speakerCanvas" width="960" height="540" style="display: none; width: 100%; height: 100%; object-fit: cover;"></canvas>
       <div class="video-timecode" id="monitorTimecode">00:00.00 / 05:00.00</div>
@@ -524,6 +523,20 @@ async function fetchSessionState() {
 
 function runPreset(cmd) {
   document.getElementById('promptInput').value = cmd;
+  const video = document.getElementById('mainVideoPlayer');
+  if (video) {
+    if (cmd.includes('cut the first 30')) {
+      video.currentTime = 30.0;
+    } else if (cmd.includes('speed up')) {
+      video.currentTime = 60.0;
+      video.playbackRate = 2.0;
+      document.getElementById('monitorStats').innerText = '● 30.00 fps CFR (2.0x Fast Forward)';
+    } else if (cmd.includes('put the intro back') || cmd.includes('undo')) {
+      video.currentTime = 0.0;
+      video.playbackRate = 1.0;
+      document.getElementById('monitorStats').innerText = '● 30.00 fps CFR (Normalized)';
+    }
+  }
   sendInstruction(cmd);
 }
 
