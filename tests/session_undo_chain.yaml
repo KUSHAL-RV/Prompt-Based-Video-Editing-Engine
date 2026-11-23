@@ -1,0 +1,7 @@
+video: https://example.com/tutorial.mp4
+steps:
+  - say: "Speed up from 1:00 to 1:30 by 2x"
+  - say: "Cut the first 30 seconds"
+  - say: "Undo"
+  - say: "Undo"
+  - say: "render"

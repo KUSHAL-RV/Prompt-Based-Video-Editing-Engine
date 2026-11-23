@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-11-23T04:58:05Z",
+  "hardware": "Windows x86_64, Python 3.12",
+  "benchmark_5m": {
+    "duration_minutes": 5,
+    "token_count": 750,
+    "iterations": 30,
+    "median_ms": 0.088,
+    "slowest_ms": 0.429,
+    "fastest_ms": 0.044,
+    "p95_ms": 0.334,
+    "meets_outstanding_target": true
+  },
+  "benchmark_60m": {
+    "duration_minutes": 60,
+    "token_count": 9000,
+    "iterations": 30,
+    "median_ms": 0.086,
+    "slowest_ms": 0.809,
+    "fastest_ms": 0.04,
+    "p95_ms": 0.731,
+    "meets_outstanding_target": true
+  }
+}

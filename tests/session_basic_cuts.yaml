@@ -1,0 +1,7 @@
+video: https://example.com/single_speaker.mp4
+steps:
+  - say: "Cut the first 10 seconds"
+  - say: "Add a caption 'Hello World' when I say welcome to the channel"
+  - say: "Make that caption red"
+  - say: "Undo"
+  - say: "render"

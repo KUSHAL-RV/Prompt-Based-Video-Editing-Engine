@@ -1,0 +1,7 @@
+video: https://example.com/interview.mp4
+steps:
+  - say: "Remove the part about pricing"
+  - say: "Remove the part about pricing"
+    answer: "the second one"
+  - say: "Undo"
+  - say: "render"
