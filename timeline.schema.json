@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IncuBrixTimeline",
+  "description": "Content-anchored timeline representation for the IncuBrix prompt-based video editing engine",
+  "type": "object",
+  "required": [
+    "version",
+    "source_file_hash",
+    "original_duration_s",
+    "current_duration_s",
+    "time_policy",
+    "tokens",
+    "segments",
+    "effects",
+    "audio_tracks",
+    "history"
+  ],
+  "properties": {
+    "version": { "type": "string", "const": "1.0.0" },
+    "source_file_hash": { "type": "string", "description": "SHA256 of untouched original video" },
+    "original_duration_s": { "type": "number", "minimum": 0 },
+    "current_duration_s": { "type": "number", "minimum": 0 },
+    "time_policy": { "type": "string", "enum": ["current", "original"], "default": "current" },
+    "tokens": {
+      "type": "array",
+      "description": "Immutable stream of words transcribed at intake",
+      "items": {
+        "type": "object",
+        "required": ["id", "word", "orig_start", "orig_end", "speaker", "confidence", "is_filler"],
+        "properties": {
+          "id": { "type": "string" },
+          "word": { "type": "string" },
+          "orig_start": { "type": "number", "minimum": 0 },
+          "orig_end": { "type": "number", "minimum": 0 },
+          "speaker": { "type": "string" },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+          "is_filler": { "type": "boolean" }
+        }
+      }
+    },
+    "segments": {
+      "type": "array",
+      "description": "Ordered visual/audio slices in the edited timeline",
+      "items": {
+        "type": "object",
+        "required": ["id", "source_start", "source_end", "speed", "start_token_id", "end_token_id"],
+        "properties": {
+          "id": { "type": "string" },
+          "source_start": { "type": "number", "minimum": 0 },
+          "source_end": { "type": "number", "minimum": 0 },
+          "speed": { "type": "number", "exclusiveMinimum": 0 },
+          "start_token_id": { "type": ["string", "null"] },
+          "end_token_id": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "effects": {
+      "type": "array",
+      "description": "Effects attached to content tokens or ranges",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "anchor_type", "active", "properties"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string", "enum": ["caption", "text_overlay", "mute", "bleep"] },
+          "anchor_type": { "type": "string", "enum": ["token_range", "time_span"] },
+          "start_token_id": { "type": ["string", "null"] },
+          "end_token_id": { "type": ["string", "null"] },
+          "active": { "type": "boolean" },
+          "properties": { "type": "object" }
+        }
+      }
+    },
+    "audio_tracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "source_url", "ducking_db", "active"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string", "enum": ["music", "sfx"] },
+          "source_url": { "type": "string" },
+          "ducking_db": { "type": "number" },
+          "active": { "type": "boolean" }
+        }
+      }
+    },
+    "history": {
+      "type": "array",
+      "description": "Append-only ledger of editing operations with tombstones",
+      "items": {
+        "type": "object",
+        "required": ["op_id", "step_index", "type", "params", "active"],
+        "properties": {
+          "op_id": { "type": "string" },
+          "step_index": { "type": "integer" },
+          "type": { "type": "string" },
+          "params": { "type": "object" },
+          "active": { "type": "boolean" },
+          "summary": { "type": "string" }
+        }
+      }
+    }
+  }
+}
+

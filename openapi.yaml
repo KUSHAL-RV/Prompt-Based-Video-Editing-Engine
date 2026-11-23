@@ -1,0 +1,163 @@
+openapi: 3.1.0
+info:
+  title: IncuBrix Prompt-Based Video Editing Engine API
+  version: 1.0.0
+  description: HTTP API for prompt-driven video editing engine
+paths:
+  /health:
+    get:
+      summary: Liveness probe
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: "ok" }
+  /ready:
+    get:
+      summary: Readiness probe
+      responses:
+        '200':
+          description: Service and workers ready
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: "ready" }
+  /api/v1/sessions:
+    post:
+      summary: Create an editing session from a video URL or upload
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          schema: { type: string }
+        - name: X-Correlation-Id
+          in: header
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [video_url]
+              properties:
+                video_url: { type: string }
+                callback_url: { type: string }
+      responses:
+        '202':
+          description: Intake job queued
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  job_id: { type: string }
+                  status: { type: string, example: "queued" }
+  /api/v1/jobs/{job_id}:
+    get:
+      summary: Query background job status
+      parameters:
+        - name: job_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Current job status and results
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  job_id: { type: string }
+                  status: { type: string, enum: [queued, running, succeeded, failed] }
+                  progress: { type: integer, minimum: 0, maximum: 100 }
+                  result: { type: object }
+                  error: { type: object }
+  /api/v1/sessions/{session_id}/instruct:
+    post:
+      summary: Submit a natural language edit instruction
+      parameters:
+        - name: session_id
+          in: path
+          required: true
+          schema: { type: string }
+        - name: Idempotency-Key
+          in: header
+          schema: { type: string }
+        - name: X-Correlation-Id
+          in: header
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [say]
+              properties:
+                say: { type: string }
+                answer: { type: string }
+      responses:
+        '200':
+          description: Instruction execution result (Applied, Needs clarification, or Rejected)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InstructionResult'
+  /api/v1/sessions/{session_id}/render:
+    post:
+      summary: Render the timeline into a final video
+      parameters:
+        - name: session_id
+          in: path
+          required: true
+          schema: { type: string }
+        - name: Idempotency-Key
+          in: header
+          schema: { type: string }
+      responses:
+        '202':
+          description: Render job queued
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  job_id: { type: string }
+                  status: { type: string, example: "queued" }
+
+components:
+  schemas:
+    InstructionResult:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string, enum: [applied, needs_clarification, rejected] }
+        operations: { type: array, items: { type: object } }
+        summary: { type: string }
+        question: { type: string }
+        options: { type: array, items: { type: string } }
+        reason: { type: string }
+        timeline_hash: { type: string }
+        duration_s: { type: number }
+        time_policy_used: { type: string }
+        warnings: { type: array, items: { type: string } }
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, retryable, details]
+          properties:
+            code: { type: string }
+            message: { type: string }
+            retryable: { type: boolean }
+            details: { type: object }
+
