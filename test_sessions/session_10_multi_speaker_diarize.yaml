@@ -1,0 +1,6 @@
+video: https://example.com/multi_speaker.mp4
+steps:
+  - say: "Remove the part about pricing"
+    answer: "the third one"
+  - say: "Speed up from 0:30 to 1:00 by 2x"
+  - say: "render"

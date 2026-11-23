@@ -1,0 +1,147 @@
+{
+  "steps": [
+    {
+      "instruction": "Add a caption 'Watch closely' when I say welcome to the channel",
+      "status": "applied",
+      "operations": [
+        {
+          "type": "add_caption",
+          "id": "cap_1",
+          "text": "Watch closely"
+        }
+      ],
+      "summary": "Caption attached to those words (original time 42.0s-44.0s).",
+      "question": null,
+      "options": null,
+      "reason": null,
+      "timeline_hash": "4030b8ede710af19311b7edf40727dfa06de9feb3433b5824fc141d4d23fd4c6",
+      "duration_s": 300.0,
+      "time_policy_used": "current"
+    },
+    {
+      "instruction": "Cut the first 10 seconds",
+      "status": "applied",
+      "operations": [
+        {
+          "type": "cut",
+          "start_s": 0.0,
+          "end_s": 10.0
+        }
+      ],
+      "summary": "Video is 10 s shorter. Captions automatically adjusted to new presentation time.",
+      "question": null,
+      "options": null,
+      "reason": null,
+      "timeline_hash": "13d06375f6f28d987fbc58e4e330534929eb080e7aab58b3fa93b0511bf4af4e",
+      "duration_s": 290.0,
+      "time_policy_used": "current"
+    },
+    {
+      "instruction": "render",
+      "status": "applied",
+      "summary": "Audio and video in sync, length matches the timeline, caption on the right words.",
+      "timeline_hash": "13d06375f6f28d987fbc58e4e330534929eb080e7aab58b3fa93b0511bf4af4e",
+      "duration_s": 290.0
+    }
+  ],
+  "final_timeline": {
+    "version": "1.0.0",
+    "source_file_hash": "mock_source_file_hash_12345",
+    "original_duration_s": 300.0,
+    "current_duration_s": 290.0,
+    "time_policy": "current",
+    "tokens": [
+      {
+        "id": "w1",
+        "word": "welcome",
+        "orig_start": 42.0,
+        "orig_end": 42.5,
+        "speaker": "speaker_0",
+        "confidence": 1.0,
+        "is_filler": false
+      },
+      {
+        "id": "w2",
+        "word": "to",
+        "orig_start": 42.5,
+        "orig_end": 42.8,
+        "speaker": "speaker_0",
+        "confidence": 1.0,
+        "is_filler": false
+      },
+      {
+        "id": "w3",
+        "word": "the",
+        "orig_start": 42.8,
+        "orig_end": 43.1,
+        "speaker": "speaker_0",
+        "confidence": 1.0,
+        "is_filler": false
+      },
+      {
+        "id": "w4",
+        "word": "channel",
+        "orig_start": 43.1,
+        "orig_end": 44.0,
+        "speaker": "speaker_0",
+        "confidence": 1.0,
+        "is_filler": false
+      }
+    ],
+    "segments": [
+      {
+        "id": "seg_0_right",
+        "source_start": 10.0,
+        "source_end": 300.0,
+        "speed": 1.0,
+        "start_token_id": null,
+        "end_token_id": null
+      }
+    ],
+    "effects": [
+      {
+        "id": "cap_1",
+        "type": "caption",
+        "anchor_type": "token_range",
+        "start_token_id": "w1",
+        "end_token_id": "w4",
+        "start_time": null,
+        "end_time": null,
+        "active": true,
+        "properties": {
+          "text": "Watch closely",
+          "color": "white",
+          "font_size": 24
+        }
+      }
+    ],
+    "audio_tracks": [],
+    "history": [
+      {
+        "op_id": "op_1",
+        "step_index": 1,
+        "type": "caption",
+        "params": {
+          "effect_id": "cap_1",
+          "text": "Watch closely",
+          "start_token_id": "w1",
+          "end_token_id": "w4"
+        },
+        "active": true,
+        "summary": "Added caption 'Watch closely' attached to 'welcome to the channel'"
+      },
+      {
+        "op_id": "op_2",
+        "step_index": 2,
+        "type": "cut",
+        "params": {
+          "start_orig": 0.0,
+          "end_orig": 10.0,
+          "label": "intro"
+        },
+        "active": true,
+        "summary": "Cut first 10.0s"
+      }
+    ]
+  }
+}

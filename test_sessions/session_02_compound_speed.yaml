@@ -1,0 +1,6 @@
+video: https://example.com/speed_audio.mp4
+steps:
+  - say: "Speed up from 1:00 to 1:30 by 2x"
+  - say: "Speed up from 1:30 to 2:00 by 1.5x"
+  - say: "Undo"
+  - say: "render"

@@ -1,0 +1,191 @@
+{
+  "steps": [
+    {
+      "instruction": "Cut the first 30 seconds",
+      "status": "applied",
+      "operations": [
+        {
+          "type": "cut",
+          "start_s": 0.0,
+          "end_s": 30.0
+        }
+      ],
+      "summary": "Video is 30 s shorter. Captions automatically adjusted to new presentation time.",
+      "question": null,
+      "options": null,
+      "reason": null,
+      "timeline_hash": "41e4914adc3d94b42f39f17c2afb0e9522cb79b2f1869a986976f889d3c05798",
+      "duration_s": 270.0,
+      "time_policy_used": "current"
+    },
+    {
+      "instruction": "Add a caption 'Chapter 1' when I say welcome to the channel",
+      "status": "applied",
+      "operations": [
+        {
+          "type": "add_caption",
+          "id": "cap_1",
+          "text": "Chapter 1"
+        }
+      ],
+      "summary": "Caption attached to those words (original time 42.0s-44.0s).",
+      "question": null,
+      "options": null,
+      "reason": null,
+      "timeline_hash": "c63011e145b1e5cb80f19ba62db00cfb0a684d5060a9bcd94effd64155f7cc5a",
+      "duration_s": 270.0,
+      "time_policy_used": "current"
+    },
+    {
+      "instruction": "Actually, put the intro back",
+      "status": "applied",
+      "operations": [
+        {
+          "type": "restore",
+          "restored_op_id": "op_1"
+        }
+      ],
+      "summary": "The first 30 s return; captions and subsequent edits stay.",
+      "question": null,
+      "options": null,
+      "reason": null,
+      "timeline_hash": "f37771ffcc7087e1563eed65b694d516a91293c647d2c138042a7a3e61ad2ae2",
+      "duration_s": 300.0,
+      "time_policy_used": "current"
+    },
+    {
+      "instruction": "Undo",
+      "status": "applied",
+      "operations": [
+        {
+          "type": "undo",
+          "reverted_op_id": "op_3"
+        }
+      ],
+      "summary": "Reversed step 'Restored the intro'. Timeline recomputed.",
+      "question": null,
+      "options": null,
+      "reason": null,
+      "timeline_hash": "44e2baddfb1aaa2caa5b67f6c4aa6de663e61f77a1b2132543aba1cc77d77a23",
+      "duration_s": 270.0,
+      "time_policy_used": "current"
+    },
+    {
+      "instruction": "render",
+      "status": "applied",
+      "summary": "Audio and video in sync, length matches the timeline, caption on the right words.",
+      "timeline_hash": "44e2baddfb1aaa2caa5b67f6c4aa6de663e61f77a1b2132543aba1cc77d77a23",
+      "duration_s": 270.0
+    }
+  ],
+  "final_timeline": {
+    "version": "1.0.0",
+    "source_file_hash": "mock_source_file_hash_12345",
+    "original_duration_s": 300.0,
+    "current_duration_s": 270.0,
+    "time_policy": "current",
+    "tokens": [
+      {
+        "id": "w1",
+        "word": "welcome",
+        "orig_start": 42.0,
+        "orig_end": 42.5,
+        "speaker": "speaker_0",
+        "confidence": 1.0,
+        "is_filler": false
+      },
+      {
+        "id": "w2",
+        "word": "to",
+        "orig_start": 42.5,
+        "orig_end": 42.8,
+        "speaker": "speaker_0",
+        "confidence": 1.0,
+        "is_filler": false
+      },
+      {
+        "id": "w3",
+        "word": "the",
+        "orig_start": 42.8,
+        "orig_end": 43.1,
+        "speaker": "speaker_0",
+        "confidence": 1.0,
+        "is_filler": false
+      },
+      {
+        "id": "w4",
+        "word": "channel",
+        "orig_start": 43.1,
+        "orig_end": 44.0,
+        "speaker": "speaker_0",
+        "confidence": 1.0,
+        "is_filler": false
+      }
+    ],
+    "segments": [
+      {
+        "id": "seg_root_right",
+        "source_start": 30.0,
+        "source_end": 300.0,
+        "speed": 1.0,
+        "start_token_id": null,
+        "end_token_id": null
+      }
+    ],
+    "effects": [
+      {
+        "id": "cap_1",
+        "type": "caption",
+        "anchor_type": "token_range",
+        "start_token_id": "w1",
+        "end_token_id": "w4",
+        "start_time": null,
+        "end_time": null,
+        "active": true,
+        "properties": {
+          "text": "Chapter 1",
+          "color": "white",
+          "font_size": 24
+        }
+      }
+    ],
+    "audio_tracks": [],
+    "history": [
+      {
+        "op_id": "op_1",
+        "step_index": 1,
+        "type": "cut",
+        "params": {
+          "start_orig": 0.0,
+          "end_orig": 30.0,
+          "label": "intro"
+        },
+        "active": true,
+        "summary": "Cut first 30.0s"
+      },
+      {
+        "op_id": "op_2",
+        "step_index": 2,
+        "type": "caption",
+        "params": {
+          "effect_id": "cap_1",
+          "text": "Chapter 1",
+          "start_token_id": "w1",
+          "end_token_id": "w4"
+        },
+        "active": true,
+        "summary": "Added caption 'Chapter 1' attached to 'welcome to the channel'"
+      },
+      {
+        "op_id": "op_3",
+        "step_index": 3,
+        "type": "restore",
+        "params": {
+          "restored_op_id": "op_1"
+        },
+        "active": false,
+        "summary": "Restored the intro"
+      }
+    ]
+  }
+}

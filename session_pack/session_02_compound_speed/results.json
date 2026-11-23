@@ -1,0 +1,165 @@
+{
+  "steps": [
+    {
+      "instruction": "Speed up from 1:00 to 1:30 by 2x",
+      "status": "applied",
+      "operations": [
+        {
+          "type": "speed_up",
+          "start_s": 60.0,
+          "end_s": 90.0,
+          "speed": 2.0
+        }
+      ],
+      "summary": "Applied speed change (2.0x) from 60.0s to 90.0s using current time policy.",
+      "question": null,
+      "options": null,
+      "reason": null,
+      "timeline_hash": "38d00d41a7f6c744cb4b37d4fff7d81b1914287a39ceac920f3ef51b6a31cc87",
+      "duration_s": 285.0,
+      "time_policy_used": "current"
+    },
+    {
+      "instruction": "Speed up from 1:30 to 2:00 by 1.5x",
+      "status": "applied",
+      "operations": [
+        {
+          "type": "speed_up",
+          "start_s": 90.0,
+          "end_s": 120.0,
+          "speed": 1.5
+        }
+      ],
+      "summary": "Applied speed change (1.5x) from 90.0s to 120.0s using current time policy.",
+      "question": null,
+      "options": null,
+      "reason": null,
+      "timeline_hash": "8674a83653a9c9431c129fac2d2c6c24b03b57e98aa92c27be2e0955971b3ce7",
+      "duration_s": 275.0,
+      "time_policy_used": "current"
+    },
+    {
+      "instruction": "Undo",
+      "status": "applied",
+      "operations": [
+        {
+          "type": "undo",
+          "reverted_op_id": "op_2"
+        }
+      ],
+      "summary": "Reversed step 'Sped up range 90.0s to 120.0s by 1.5x'. Timeline recomputed.",
+      "question": null,
+      "options": null,
+      "reason": null,
+      "timeline_hash": "39d2ac7e0f72dc0be6aa954c02ec9b114fb1338b1a6a1a2f7ae72a7719c39153",
+      "duration_s": 285.0,
+      "time_policy_used": "current"
+    },
+    {
+      "instruction": "render",
+      "status": "applied",
+      "summary": "Audio and video in sync, length matches the timeline, caption on the right words.",
+      "timeline_hash": "39d2ac7e0f72dc0be6aa954c02ec9b114fb1338b1a6a1a2f7ae72a7719c39153",
+      "duration_s": 285.0
+    }
+  ],
+  "final_timeline": {
+    "version": "1.0.0",
+    "source_file_hash": "mock_source_file_hash_12345",
+    "original_duration_s": 300.0,
+    "current_duration_s": 285.0,
+    "time_policy": "current",
+    "tokens": [
+      {
+        "id": "w1",
+        "word": "welcome",
+        "orig_start": 42.0,
+        "orig_end": 42.5,
+        "speaker": "speaker_0",
+        "confidence": 1.0,
+        "is_filler": false
+      },
+      {
+        "id": "w2",
+        "word": "to",
+        "orig_start": 42.5,
+        "orig_end": 42.8,
+        "speaker": "speaker_0",
+        "confidence": 1.0,
+        "is_filler": false
+      },
+      {
+        "id": "w3",
+        "word": "the",
+        "orig_start": 42.8,
+        "orig_end": 43.1,
+        "speaker": "speaker_0",
+        "confidence": 1.0,
+        "is_filler": false
+      },
+      {
+        "id": "w4",
+        "word": "channel",
+        "orig_start": 43.1,
+        "orig_end": 44.0,
+        "speaker": "speaker_0",
+        "confidence": 1.0,
+        "is_filler": false
+      }
+    ],
+    "segments": [
+      {
+        "id": "seg_root_pre",
+        "source_start": 0.0,
+        "source_end": 60.0,
+        "speed": 1.0,
+        "start_token_id": null,
+        "end_token_id": null
+      },
+      {
+        "id": "seg_root_sped",
+        "source_start": 60.0,
+        "source_end": 90.0,
+        "speed": 2.0,
+        "start_token_id": null,
+        "end_token_id": null
+      },
+      {
+        "id": "seg_root_post",
+        "source_start": 90.0,
+        "source_end": 300.0,
+        "speed": 1.0,
+        "start_token_id": null,
+        "end_token_id": null
+      }
+    ],
+    "effects": [],
+    "audio_tracks": [],
+    "history": [
+      {
+        "op_id": "op_1",
+        "step_index": 1,
+        "type": "speed",
+        "params": {
+          "start_orig": 60.0,
+          "end_orig": 90.0,
+          "speed": 2.0
+        },
+        "active": true,
+        "summary": "Sped up range 60.0s to 90.0s by 2.0x"
+      },
+      {
+        "op_id": "op_2",
+        "step_index": 2,
+        "type": "speed",
+        "params": {
+          "start_orig": 105.0,
+          "end_orig": 135.0,
+          "speed": 1.5
+        },
+        "active": false,
+        "summary": "Sped up range 90.0s to 120.0s by 1.5x"
+      }
+    ]
+  }
+}

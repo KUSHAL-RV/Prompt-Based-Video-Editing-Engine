@@ -1,0 +1,134 @@
+{
+  "steps": [
+    {
+      "instruction": "Remove the part about pricing",
+      "status": "needs_clarification",
+      "operations": [],
+      "summary": "",
+      "question": "Pricing is mentioned three times, which one or all?",
+      "options": [
+        "the first one",
+        "the second one",
+        "the third one",
+        "all"
+      ],
+      "reason": null,
+      "timeline_hash": null,
+      "duration_s": null,
+      "time_policy_used": "current"
+    },
+    {
+      "instruction": "Remove the part about pricing",
+      "status": "applied",
+      "operations": [
+        {
+          "type": "cut",
+          "start_s": 65.0,
+          "end_s": 75.0
+        }
+      ],
+      "summary": "Applied cut on 1:05 (Intro pricing).",
+      "question": null,
+      "options": null,
+      "reason": null,
+      "timeline_hash": "3faf9ce22f19fe288bfee1128fc44b14a417cbe85e30576add84d75aa5956723",
+      "duration_s": 290.0,
+      "time_policy_used": "current"
+    },
+    {
+      "instruction": "Undo",
+      "status": "applied",
+      "operations": [
+        {
+          "type": "undo",
+          "reverted_op_id": "op_1"
+        }
+      ],
+      "summary": "Reversed step 'Cut 1:05 (Intro pricing)'. Timeline recomputed.",
+      "question": null,
+      "options": null,
+      "reason": null,
+      "timeline_hash": "53f04de22f03161dff82211ec905a0c92c953eea4c691b734afd42f1f579f88a",
+      "duration_s": 300.0,
+      "time_policy_used": "current"
+    },
+    {
+      "instruction": "render",
+      "status": "applied",
+      "summary": "Audio and video in sync, length matches the timeline, caption on the right words.",
+      "timeline_hash": "53f04de22f03161dff82211ec905a0c92c953eea4c691b734afd42f1f579f88a",
+      "duration_s": 300.0
+    }
+  ],
+  "final_timeline": {
+    "version": "1.0.0",
+    "source_file_hash": "mock_source_file_hash_12345",
+    "original_duration_s": 300.0,
+    "current_duration_s": 300.0,
+    "time_policy": "current",
+    "tokens": [
+      {
+        "id": "w1",
+        "word": "welcome",
+        "orig_start": 42.0,
+        "orig_end": 42.5,
+        "speaker": "speaker_0",
+        "confidence": 1.0,
+        "is_filler": false
+      },
+      {
+        "id": "w2",
+        "word": "to",
+        "orig_start": 42.5,
+        "orig_end": 42.8,
+        "speaker": "speaker_0",
+        "confidence": 1.0,
+        "is_filler": false
+      },
+      {
+        "id": "w3",
+        "word": "the",
+        "orig_start": 42.8,
+        "orig_end": 43.1,
+        "speaker": "speaker_0",
+        "confidence": 1.0,
+        "is_filler": false
+      },
+      {
+        "id": "w4",
+        "word": "channel",
+        "orig_start": 43.1,
+        "orig_end": 44.0,
+        "speaker": "speaker_0",
+        "confidence": 1.0,
+        "is_filler": false
+      }
+    ],
+    "segments": [
+      {
+        "id": "seg_root",
+        "source_start": 0.0,
+        "source_end": 300.0,
+        "speed": 1.0,
+        "start_token_id": "w1",
+        "end_token_id": "w4"
+      }
+    ],
+    "effects": [],
+    "audio_tracks": [],
+    "history": [
+      {
+        "op_id": "op_1",
+        "step_index": 1,
+        "type": "cut",
+        "params": {
+          "start_orig": 65.0,
+          "end_orig": 75.0,
+          "label": "pricing"
+        },
+        "active": false,
+        "summary": "Cut 1:05 (Intro pricing)"
+      }
+    ]
+  }
+}

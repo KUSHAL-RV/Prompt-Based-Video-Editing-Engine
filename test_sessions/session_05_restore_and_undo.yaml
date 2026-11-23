@@ -1,0 +1,7 @@
+video: https://example.com/podcast.mp4
+steps:
+  - say: "Cut the first 30 seconds"
+  - say: "Add a caption 'Chapter 1' when I say welcome to the channel"
+  - say: "Actually, put the intro back"
+  - say: "Undo"
+  - say: "render"

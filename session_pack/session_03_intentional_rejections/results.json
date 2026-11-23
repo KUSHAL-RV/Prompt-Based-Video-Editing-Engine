@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "instruction": "Cut the first 400 seconds",
+      "status": "rejected",
+      "operations": [],
+      "summary": "",
+      "question": null,
+      "options": null,
+      "reason": "Cannot cut 400.0s: duration is only 300.0s (would cut entire video).",
+      "timeline_hash": null,
+      "duration_s": null,
+      "time_policy_used": "current"
+    },
+    {
+      "instruction": "Speed up from 0:10 to 0:20 by 10x",
+      "status": "rejected",
+      "operations": [],
+      "summary": "",
+      "question": null,
+      "options": null,
+      "reason": "Speed 10.0x exceeds allowable maximum of 5.0x.",
+      "timeline_hash": null,
+      "duration_s": null,
+      "time_policy_used": "current"
+    },
+    {
+      "instruction": "Make that caption purple",
+      "status": "rejected",
+      "operations": [],
+      "summary": "",
+      "question": null,
+      "options": null,
+      "reason": "Instruction 'Make that caption purple' could not be safely mapped to a valid operation.",
+      "timeline_hash": null,
+      "duration_s": null,
+      "time_policy_used": "current"
+    },
+    {
+      "instruction": "render",
+      "status": "applied",
+      "summary": "Audio and video in sync, length matches the timeline, caption on the right words.",
+      "timeline_hash": "dc2901258055f144f5fd262e1755419f01db7b5377186c7313a8c143f3a157bb",
+      "duration_s": 300.0
+    }
+  ],
+  "final_timeline": {
+    "version": "1.0.0",
+    "source_file_hash": "mock_source_file_hash_12345",
+    "original_duration_s": 300.0,
+    "current_duration_s": 300.0,
+    "time_policy": "current",
+    "tokens": [
+      {
+        "id": "w1",
+        "word": "welcome",
+        "orig_start": 42.0,
+        "orig_end": 42.5,
+        "speaker": "speaker_0",
+        "confidence": 1.0,
+        "is_filler": false
+      },
+      {
+        "id": "w2",
+        "word": "to",
+        "orig_start": 42.5,
+        "orig_end": 42.8,
+        "speaker": "speaker_0",
+        "confidence": 1.0,
+        "is_filler": false
+      },
+      {
+        "id": "w3",
+        "word": "the",
+        "orig_start": 42.8,
+        "orig_end": 43.1,
+        "speaker": "speaker_0",
+        "confidence": 1.0,
+        "is_filler": false
+      },
+      {
+        "id": "w4",
+        "word": "channel",
+        "orig_start": 43.1,
+        "orig_end": 44.0,
+        "speaker": "speaker_0",
+        "confidence": 1.0,
+        "is_filler": false
+      }
+    ],
+    "segments": [
+      {
+        "id": "seg_0",
+        "source_start": 0.0,
+        "source_end": 300.0,
+        "speed": 1.0,
+        "start_token_id": null,
+        "end_token_id": null
+      }
+    ],
+    "effects": [],
+    "audio_tracks": [],
+    "history": []
+  }
+}

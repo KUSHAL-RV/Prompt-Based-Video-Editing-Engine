@@ -1,0 +1,6 @@
+video: https://example.com/hash.mp4
+steps:
+  - say: "Add a caption 'Deterministic Test' when I say welcome to the channel"
+  - say: "Cut the first 30 seconds"
+  - say: "Make that caption red"
+  - say: "render"

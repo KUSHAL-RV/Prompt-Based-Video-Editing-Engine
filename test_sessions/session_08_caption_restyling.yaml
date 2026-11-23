@@ -1,0 +1,6 @@
+video: https://example.com/color.mp4
+steps:
+  - say: "Add a caption 'Intro' when I say welcome to the channel"
+  - say: "Make that caption red"
+  - say: "Make that caption yellow"
+  - say: "render"

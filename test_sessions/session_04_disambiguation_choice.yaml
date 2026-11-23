@@ -1,0 +1,7 @@
+video: https://example.com/pricing_disambig.mp4
+steps:
+  - say: "Remove the part about pricing"
+  - say: "Remove the part about pricing"
+    answer: "the first one"
+  - say: "Undo"
+  - say: "render"

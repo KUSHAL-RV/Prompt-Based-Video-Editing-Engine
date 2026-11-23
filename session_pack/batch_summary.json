@@ -1,0 +1,127 @@
+{
+  "total": 15,
+  "passed": 15,
+  "failed": 0,
+  "sessions": [
+    {
+      "session": "session_01_caption_cut_boundary",
+      "file": "test_sessions\\session_01_caption_cut_boundary.yaml",
+      "status": "passed",
+      "elapsed_s": 0.004,
+      "steps": 3,
+      "final_hash": "8c2e200a2c1c446a257f61e70a0fc94f7160e87851c6cf8e03e262ef05bd826c"
+    },
+    {
+      "session": "session_02_compound_speed",
+      "file": "test_sessions\\session_02_compound_speed.yaml",
+      "status": "passed",
+      "elapsed_s": 0.002,
+      "steps": 4,
+      "final_hash": "39d2ac7e0f72dc0be6aa954c02ec9b114fb1338b1a6a1a2f7ae72a7719c39153"
+    },
+    {
+      "session": "session_03_intentional_rejections",
+      "file": "test_sessions\\session_03_intentional_rejections.yaml",
+      "status": "passed",
+      "elapsed_s": 0.002,
+      "steps": 4,
+      "final_hash": "dc2901258055f144f5fd262e1755419f01db7b5377186c7313a8c143f3a157bb"
+    },
+    {
+      "session": "session_04_disambiguation_choice",
+      "file": "test_sessions\\session_04_disambiguation_choice.yaml",
+      "status": "passed",
+      "elapsed_s": 0.003,
+      "steps": 4,
+      "final_hash": "53f04de22f03161dff82211ec905a0c92c953eea4c691b734afd42f1f579f88a"
+    },
+    {
+      "session": "session_05_restore_and_undo",
+      "file": "test_sessions\\session_05_restore_and_undo.yaml",
+      "status": "passed",
+      "elapsed_s": 0.002,
+      "steps": 5,
+      "final_hash": "44e2baddfb1aaa2caa5b67f6c4aa6de663e61f77a1b2132543aba1cc77d77a23"
+    },
+    {
+      "session": "session_06_worked_example_full",
+      "file": "test_sessions\\session_06_worked_example_full.yaml",
+      "status": "passed",
+      "elapsed_s": 0.003,
+      "steps": 8,
+      "final_hash": "849b4f0f149ce9eb82de95b276942f5f91d28bd3b86778cdbb6df05082e3c1b3"
+    },
+    {
+      "session": "session_07_sequential_cuts",
+      "file": "test_sessions\\session_07_sequential_cuts.yaml",
+      "status": "passed",
+      "elapsed_s": 0.002,
+      "steps": 5,
+      "final_hash": "77fbf6426310ea3a711e8b17c444d7f603e2a852a73c1e1ca243f4fe06ea4957"
+    },
+    {
+      "session": "session_08_caption_restyling",
+      "file": "test_sessions\\session_08_caption_restyling.yaml",
+      "status": "passed",
+      "elapsed_s": 0.002,
+      "steps": 4,
+      "final_hash": "fc955b3873d6bcc7ec58286eaf7634f7ee454f2fd9be1238afcbea0724f7646a"
+    },
+    {
+      "session": "session_09_undo_empty_and_drain",
+      "file": "test_sessions\\session_09_undo_empty_and_drain.yaml",
+      "status": "passed",
+      "elapsed_s": 0.002,
+      "steps": 5,
+      "final_hash": "2415441524c0ad41747d53c4cb8ad03dec487b1a520fa5fa7c39cd6bc5c45c24"
+    },
+    {
+      "session": "session_10_multi_speaker_diarize",
+      "file": "test_sessions\\session_10_multi_speaker_diarize.yaml",
+      "status": "passed",
+      "elapsed_s": 0.002,
+      "steps": 3,
+      "final_hash": "a163e4e1a3ee198b85370e9f6db67f3a7c8d7faf02457aa99fc521988068a8d7"
+    },
+    {
+      "session": "session_11_phone_vfr_normalization",
+      "file": "test_sessions\\session_11_phone_vfr_normalization.yaml",
+      "status": "passed",
+      "elapsed_s": 0.002,
+      "steps": 3,
+      "final_hash": "5c3d89820c4b47849c3fcdff1c8c63a22ad00b3adcf5538f2d369542d95ce932"
+    },
+    {
+      "session": "session_12_deliberate_pause_protection",
+      "file": "test_sessions\\session_12_deliberate_pause_protection.yaml",
+      "status": "passed",
+      "elapsed_s": 0.002,
+      "steps": 3,
+      "final_hash": "13d06375f6f28d987fbc58e4e330534929eb080e7aab58b3fa93b0511bf4af4e"
+    },
+    {
+      "session": "session_13_audio_ducking_music",
+      "file": "test_sessions\\session_13_audio_ducking_music.yaml",
+      "status": "passed",
+      "elapsed_s": 0.002,
+      "steps": 3,
+      "final_hash": "0e015e5e998ca5030524184bb794e334181282bf5a61c8fe5bbc243219757923"
+    },
+    {
+      "session": "session_14_extreme_bounds_rejection",
+      "file": "test_sessions\\session_14_extreme_bounds_rejection.yaml",
+      "status": "passed",
+      "elapsed_s": 0.002,
+      "steps": 4,
+      "final_hash": "dc2901258055f144f5fd262e1755419f01db7b5377186c7313a8c143f3a157bb"
+    },
+    {
+      "session": "session_15_determinism_verification",
+      "file": "test_sessions\\session_15_determinism_verification.yaml",
+      "status": "passed",
+      "elapsed_s": 0.002,
+      "steps": 4,
+      "final_hash": "3337e25a80afd52bfeaceec2fc1e4206dc013802dcba0ab363b247b9c2bd43c7"
+    }
+  ]
+}

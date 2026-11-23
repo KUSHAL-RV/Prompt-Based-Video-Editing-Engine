@@ -1,0 +1,177 @@
+{
+  "steps": [
+    {
+      "instruction": "Cut the first 10 seconds",
+      "status": "applied",
+      "operations": [
+        {
+          "type": "cut",
+          "start_s": 0.0,
+          "end_s": 10.0
+        }
+      ],
+      "summary": "Video is 10 s shorter. Captions automatically adjusted to new presentation time.",
+      "question": null,
+      "options": null,
+      "reason": null,
+      "timeline_hash": "7da2914330ab4849b07f4a0ded8b8c5f36b105aa489e19efa458b8b380b28c72",
+      "duration_s": 290.0,
+      "time_policy_used": "current"
+    },
+    {
+      "instruction": "Cut the first 10 seconds",
+      "status": "applied",
+      "operations": [
+        {
+          "type": "cut",
+          "start_s": 10.0,
+          "end_s": 20.0
+        }
+      ],
+      "summary": "Video is 10 s shorter. Captions automatically adjusted to new presentation time.",
+      "question": null,
+      "options": null,
+      "reason": null,
+      "timeline_hash": "0deedc3755743e794e939ea598fac1071eeaa1cd86cf99773a9c4f7af9924e25",
+      "duration_s": 280.0,
+      "time_policy_used": "current"
+    },
+    {
+      "instruction": "Cut the first 10 seconds",
+      "status": "applied",
+      "operations": [
+        {
+          "type": "cut",
+          "start_s": 20.0,
+          "end_s": 30.0
+        }
+      ],
+      "summary": "Video is 10 s shorter. Captions automatically adjusted to new presentation time.",
+      "question": null,
+      "options": null,
+      "reason": null,
+      "timeline_hash": "a7352e35a316642db1a8aef5828441f178289d3f42a12b4416de48dc7fb3e76c",
+      "duration_s": 270.0,
+      "time_policy_used": "current"
+    },
+    {
+      "instruction": "Undo",
+      "status": "applied",
+      "operations": [
+        {
+          "type": "undo",
+          "reverted_op_id": "op_3"
+        }
+      ],
+      "summary": "Reversed step 'Cut first 10.0s'. Timeline recomputed.",
+      "question": null,
+      "options": null,
+      "reason": null,
+      "timeline_hash": "77fbf6426310ea3a711e8b17c444d7f603e2a852a73c1e1ca243f4fe06ea4957",
+      "duration_s": 280.0,
+      "time_policy_used": "current"
+    },
+    {
+      "instruction": "render",
+      "status": "applied",
+      "summary": "Audio and video in sync, length matches the timeline, caption on the right words.",
+      "timeline_hash": "77fbf6426310ea3a711e8b17c444d7f603e2a852a73c1e1ca243f4fe06ea4957",
+      "duration_s": 280.0
+    }
+  ],
+  "final_timeline": {
+    "version": "1.0.0",
+    "source_file_hash": "mock_source_file_hash_12345",
+    "original_duration_s": 300.0,
+    "current_duration_s": 280.0,
+    "time_policy": "current",
+    "tokens": [
+      {
+        "id": "w1",
+        "word": "welcome",
+        "orig_start": 42.0,
+        "orig_end": 42.5,
+        "speaker": "speaker_0",
+        "confidence": 1.0,
+        "is_filler": false
+      },
+      {
+        "id": "w2",
+        "word": "to",
+        "orig_start": 42.5,
+        "orig_end": 42.8,
+        "speaker": "speaker_0",
+        "confidence": 1.0,
+        "is_filler": false
+      },
+      {
+        "id": "w3",
+        "word": "the",
+        "orig_start": 42.8,
+        "orig_end": 43.1,
+        "speaker": "speaker_0",
+        "confidence": 1.0,
+        "is_filler": false
+      },
+      {
+        "id": "w4",
+        "word": "channel",
+        "orig_start": 43.1,
+        "orig_end": 44.0,
+        "speaker": "speaker_0",
+        "confidence": 1.0,
+        "is_filler": false
+      }
+    ],
+    "segments": [
+      {
+        "id": "seg_root_right_right",
+        "source_start": 20.0,
+        "source_end": 300.0,
+        "speed": 1.0,
+        "start_token_id": null,
+        "end_token_id": null
+      }
+    ],
+    "effects": [],
+    "audio_tracks": [],
+    "history": [
+      {
+        "op_id": "op_1",
+        "step_index": 1,
+        "type": "cut",
+        "params": {
+          "start_orig": 0.0,
+          "end_orig": 10.0,
+          "label": "intro"
+        },
+        "active": true,
+        "summary": "Cut first 10.0s"
+      },
+      {
+        "op_id": "op_2",
+        "step_index": 2,
+        "type": "cut",
+        "params": {
+          "start_orig": 10.0,
+          "end_orig": 20.0,
+          "label": "intro"
+        },
+        "active": true,
+        "summary": "Cut first 10.0s"
+      },
+      {
+        "op_id": "op_3",
+        "step_index": 3,
+        "type": "cut",
+        "params": {
+          "start_orig": 20.0,
+          "end_orig": 30.0,
+          "label": "intro"
+        },
+        "active": false,
+        "summary": "Cut first 10.0s"
+      }
+    ]
+  }
+}

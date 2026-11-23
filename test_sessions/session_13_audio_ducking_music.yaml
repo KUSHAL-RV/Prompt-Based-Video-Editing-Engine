@@ -1,0 +1,5 @@
+video: https://example.com/ducking.mp4
+steps:
+  - say: "Cut the first 25 seconds"
+  - say: "Speed up from 1:00 to 1:30 by 2x"
+  - say: "render"

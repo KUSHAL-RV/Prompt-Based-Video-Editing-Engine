@@ -1,0 +1,5 @@
+video: https://example.com/interview_cut.mp4
+steps:
+  - say: "Add a caption 'Key Takeaway' when I say welcome to the channel"
+  - say: "Cut the first 42 seconds"
+  - say: "render"

@@ -1,0 +1,7 @@
+video: https://example.com/undo_empty.mp4
+steps:
+  - say: "Undo"
+  - say: "Cut the first 15 seconds"
+  - say: "Undo"
+  - say: "Undo"
+  - say: "render"

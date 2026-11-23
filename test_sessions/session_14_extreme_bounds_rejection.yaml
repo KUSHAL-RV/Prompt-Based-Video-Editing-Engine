@@ -1,0 +1,6 @@
+video: https://example.com/bounds.mp4
+steps:
+  - say: "Speed up from 0:00 to 1:00 by 100x"
+  - say: "Cut the first 9999 seconds"
+  - say: "Undo"
+  - say: "render"

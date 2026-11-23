@@ -1,0 +1,6 @@
+video: https://example.com/safety_test.mp4
+steps:
+  - say: "Cut the first 400 seconds"
+  - say: "Speed up from 0:10 to 0:20 by 10x"
+  - say: "Make that caption purple"
+  - say: "render"

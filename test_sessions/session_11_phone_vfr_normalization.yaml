@@ -1,0 +1,5 @@
+video: https://example.com/phone_vfr.mp4
+steps:
+  - say: "Cut the first 20 seconds"
+  - say: "Speed up from 0:40 to 1:10 by 1.5x"
+  - say: "render"
