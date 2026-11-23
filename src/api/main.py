@@ -3,11 +3,12 @@ import logging
 import uuid
 from typing import Optional
 from fastapi import FastAPI, Header, HTTPException, Request, Response, status
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, HTMLResponse
 from pydantic import BaseModel
 
 from src.api.schemas import ErrorEnvelope, ErrorDetails, InstructionResult
 from src.api.jobs import JobManager, Job
+from src.api.studio import STUDIO_HTML
 from src.engine.state import TimelineState, Token, Segment
 from src.engine.answers import AnswerEngine
 
@@ -53,15 +54,18 @@ async def correlation_and_error_middleware(request: Request, call_next):
 
 # --- Root Endpoints (Landing & Integration Standard Health) ---
 @app.get("/", status_code=status.HTTP_200_OK)
-def get_root():
-    return {
-        "service": "IncuBrix Prompt-Based Video Editing Engine",
-        "status": "online",
-        "version": "1.0.0",
-        "documentation": "/docs",
-        "health": "/health",
-        "ready": "/ready"
-    }
+def get_root(request: Request):
+    accept = request.headers.get("accept", "")
+    if "application/json" in accept and "text/html" not in accept:
+        return JSONResponse({
+            "service": "IncuBrix Prompt-Based Video Editing Engine",
+            "status": "online",
+            "version": "1.0.0",
+            "documentation": "/docs",
+            "health": "/health",
+            "ready": "/ready"
+        })
+    return HTMLResponse(content=STUDIO_HTML)
 
 
 @app.get("/health", status_code=status.HTTP_200_OK)
@@ -112,6 +116,26 @@ def create_session(
     # Mark job as succeeded immediately for test runner
     JobManager.update_job(job.job_id, status="succeeded", progress=100, result={"session_id": session_id})
     return {"job_id": job.job_id, "status": job.status, "session_id": session_id}
+
+
+@app.get("/api/v1/sessions/{session_id}", status_code=status.HTTP_200_OK)
+def get_session_state(session_id: str):
+    state = sessions.get(session_id)
+    if not state:
+        raise HTTPException(
+            status_code=404,
+            detail={"error": {"code": "SESSION_NOT_FOUND", "message": f"Session '{session_id}' not found.", "retryable": False, "details": {}}}
+        )
+    return {
+        "session_id": session_id,
+        "original_duration_s": state.original_duration_s,
+        "current_duration_s": state.current_duration_s,
+        "canonical_hash": state.canonical_hash(),
+        "time_policy": state.time_policy,
+        "segments": [{"id": s.id, "source_start": s.source_start, "source_end": s.source_end, "speed": s.speed} for s in state.segments],
+        "effects": [{"id": e.id, "type": e.type, "active": e.active, "properties": e.properties} for e in state.effects],
+        "history": [{"op_id": op.op_id, "type": op.type, "desc": op.summary, "active": op.active} for op in state.history]
+    }
 
 
 @app.get("/api/v1/jobs/{job_id}", status_code=status.HTTP_200_OK)
